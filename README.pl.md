@@ -54,4 +54,4 @@ Dokumentacja architektury zawiera widoki C4 i UML, rozdziały arc42 i rekordy de
 
 ## Licencja
 
-MIT. Autor: Maciej Szulia.
+[MIT](LICENSE). Autor: Maciej Szulia.

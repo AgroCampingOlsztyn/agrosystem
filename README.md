@@ -54,4 +54,4 @@ Architecture is documented with C4 and UML views, arc42 chapters and architectur
 
 ## License
 
-MIT. Author: Maciej Szulia.
+[MIT](LICENSE). Author: Maciej Szulia.
