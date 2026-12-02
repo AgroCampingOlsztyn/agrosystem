@@ -12,7 +12,7 @@ Information system for a campsite: bookings, reception, guest check-in, cash led
 - **Cash ledger.** Payments and settlements per stay, with a weekly summary report.
 - **Guest mail.** A sync job imports enquiries from the mailbox and bookings from a camping portal into the panel. The panel drafts replies in Polish, English and German; a person reviews every draft before it is sent.
 - **Notifications.** Morning push notifications report arrival counts without guest data.
-- **Grant finder (in development).** A daily job reads announcement lists of public funding programmes, asks a local Qwen model to rate each new call against the campsite profile and stores the results in a full-text index that the panel can search.
+- **Grant finder.** A daily job reads announcement lists of public funding programmes, asks a local Qwen model to rate each new call against the campsite profile and stores the results in a full-text index that the panel can search.
 
 ## Architecture
 

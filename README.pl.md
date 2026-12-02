@@ -12,7 +12,7 @@ System informacyjny kempingu obsługuje rezerwacje, recepcję, meldunek gości, 
 - **Kasa.** Panel zapisuje płatności i rozliczenia każdego pobytu. Raport tygodniowy podsumowuje tydzień.
 - **Poczta od gości.** Zadanie synchronizacji importuje zapytania ze skrzynki pocztowej i rezerwacje z portalu kempingowego. Panel przygotowuje szkic odpowiedzi po polsku, po angielsku albo po niemiecku. Człowiek sprawdza każdy szkic przed wysyłką.
 - **Powiadomienia.** Poranne powiadomienie push podaje liczbę przyjazdów bez danych gości.
-- **Wyszukiwarka dotacji (w budowie).** Zadanie dzienne czyta listy ogłoszeń programów dofinansowania. Lokalny model Qwen ocenia każde nowe ogłoszenie względem profilu kempingu. Wyszukiwarka zapisuje wynik w indeksie pełnotekstowym, który panel przeszukuje.
+- **Wyszukiwarka dotacji.** Zadanie dzienne czyta listy ogłoszeń programów dofinansowania. Lokalny model Qwen ocenia każde nowe ogłoszenie względem profilu kempingu. Wyszukiwarka zapisuje wynik w indeksie pełnotekstowym, który panel przeszukuje.
 
 ## Architektura
 
