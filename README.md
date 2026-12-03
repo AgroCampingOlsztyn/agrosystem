@@ -52,6 +52,8 @@ flowchart TB
 
 Architecture is documented with C4 and UML views, arc42 chapters and architecture decision records (ADR). Diagrams are written in Mermaid.
 
+Full component map: [docs/system-map.md](docs/system-map.md).
+
 ## License
 
 [MIT](LICENSE). Author: Maciej Szulia.

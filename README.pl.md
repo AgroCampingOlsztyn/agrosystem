@@ -52,6 +52,8 @@ flowchart TB
 
 Dokumentacja architektury zawiera widoki C4 i UML, rozdziały arc42 i rekordy decyzji architektonicznych (ADR). Autor zapisuje diagramy w Mermaid.
 
+Pełna mapa komponentów: [docs/system-map.pl.md](docs/system-map.pl.md).
+
 ## Licencja
 
 [MIT](LICENSE). Autor: Maciej Szulia.
