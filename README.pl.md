@@ -1,5 +1,7 @@
 # agro-system
 
+AgroSystem łączy 2 dziedziny pracy: rolnictwo i turystykę. Część turystyczna obsługuje kemping. Część rolnicza jest w planie.
+
 System informacyjny kempingu obsługuje rezerwacje, recepcję, meldunek gości, kasę, pocztę od gości i stronę WWW. Wyszukiwarka dotacji ocenia ogłoszenia o dofinansowaniu lokalnym modelem AI.
 
 [English version](README.md)
@@ -54,18 +56,28 @@ Dokumentacja architektury zawiera widoki C4 i UML, rozdziały arc42 i rekordy de
 
 Pełna mapa komponentów: [docs/system-map.pl.md](docs/system-map.pl.md).
 
+### Skala systemu
+
+Diagram w sekcji „Architektura” to próbka. Cały system jest większy: [pełna mapa](docs/system-map.pl.md) ma 37 komponentów, a kod ma 163 608 linii.
+
+![Mapa skali: 163 608 linii kodu. Testy 62 633, backend recepcji 27 771, panel recepcji 23 886, skrypty i usługi 21 189, strona WWW 19 574, Booking API 7 924.](docs/scale.pl.svg)
+
 ### Rozwój systemu
 
-![Animacja: bryła o 6 równych osiach rośnie od 0 do 100 % między lipcem a wrześniem 2026. Osie: strona WWW 545 commitów (waga 25,4 %), dokumentacja 536 (25,0 %), backend recepcji 356 (16,6 %), skrypty i usługi 267 (12,4 %), panel recepcji 265 (12,3 %), Booking API 178 (8,3 %).](docs/growth.pl.gif)
+![Animacja: bryła o 6 równych osiach rośnie od pierwszego commita (2026-07-10) do 2026-12-03, wraca do początku i rośnie znowu. Commity i wagi: strona WWW 560 (25,7 %), dokumentacja 539 (24,7 %), backend recepcji 361 (16,5 %), skrypty i usługi 274 (12,6 %), panel recepcji 267 (12,2 %), Booking API 181 (8,3 %).](docs/growth.pl.gif)
 
-Każda część systemu to 1 wymiar. Osie mają równą długość i równe kąty między sobą. Dane: 1811 commitów z historii git, od 2026-07-06 do 2026-09-27. 1 commit może zmieniać kilka części.
+Każda część systemu to 1 wymiar. Osie mają równą długość i równe kąty między sobą. Pod bryłą jest linia czasu z commitami każdego dnia, a przerywana linia łączy ostatni commit z pierwszym. Dane: 1836 commitów z historii git. 1 commit może zmieniać kilka części.
 
 Waga części to jej udział w sumie zmian. Grubość osi pokazuje wagę:
 
-$$w_i = \frac{n_i}{\sum_{j=1}^{6} n_j}, \qquad P = \sum_{i=1}^{6} w_i\, s_i$$
+$$w_i = \frac{n_i}{\sum_{j=1}^{6} n_j}, \qquad P = \sum_{i=1}^{6} w_i \cdot s_i$$
 
 gdzie $n_i$ to liczba commitów, które zmieniły część $i$, $s_i$ to postęp osi $i$ (od 0 do 1), a $P$ to postęp ważony.
 
+### Dane i informacja biznesowa
+
+[docs/data.pl.md](docs/data.pl.md): współpraca z klientem krok po kroku, dane, które zostawia, i przykładowe wnioski biznesowe.
+
 ## Licencja
 
-[MIT](LICENSE). Autor: Maciej Szulia.
+[MIT](LICENSE). Autor: Maciej Szulia. Plik [`author.bit`](author.bit) ma 1 bajt, 0x01. Najniższy bit odpowiada na pytanie: czy AgroSystem wymyślił Maciej Szulia? 1 znaczy tak.

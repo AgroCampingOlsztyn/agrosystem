@@ -1,5 +1,7 @@
 # agro-system
 
+AgroSystem joins two fields of work: farming and tourism. The tourism part runs the campsite now. The farming part is planned.
+
 Information system for a campsite: bookings, reception, guest check-in, cash ledger, guest mail and the public website, plus a grant finder that rates funding calls with a local AI model.
 
 [Polska wersja](README.pl.md)
@@ -54,18 +56,28 @@ Architecture is documented with C4 and UML views, arc42 chapters and architectur
 
 Full component map: [docs/system-map.md](docs/system-map.md).
 
+### Scale of the system
+
+The diagram in the "Architecture" section is a sample. The whole system is larger: the [full map](docs/system-map.md) has 37 components, and the code has 163,608 lines.
+
+![Scale map: 163,608 lines of code. Tests 62,633, reception backend 27,771, reception panel 23,886, scripts and services 21,189, website 19,574, Booking API 7,924.](docs/scale.svg)
+
 ### How the system grew
 
-![Animation: a solid with 6 equal axes grows from 0 to 100% between July and September 2026. Axes: website 545 commits (weight 25.4%), documentation 536 (25.0%), reception backend 356 (16.6%), scripts and services 267 (12.4%), reception panel 265 (12.3%), Booking API 178 (8.3%).](docs/growth.gif)
+![Animation: a solid with 6 equal axes grows from the first commit (2026-07-10) to 2026-12-03, returns to the start and grows again. Commits and weights: website 560 (25.7%), documentation 539 (24.7%), reception backend 361 (16.5%), scripts and services 274 (12.6%), reception panel 267 (12.2%), Booking API 181 (8.3%).](docs/growth.gif)
 
-Each part of the system is one dimension. The axes have equal length and equal angles between them. Data: 1811 commits from the git history, 2026-07-06 to 2026-09-27. One commit can change several parts.
+Each part of the system is one dimension. The axes have equal length and equal angles between them. Below the solid is a timeline with the commits of each day, and a dashed line links the last commit to the first. Data: 1836 commits from the git history. One commit can change several parts.
 
 The weight of a part is its share of all changes. Line width shows the weight:
 
-$$w_i = \frac{n_i}{\sum_{j=1}^{6} n_j}, \qquad P = \sum_{i=1}^{6} w_i\, s_i$$
+$$w_i = \frac{n_i}{\sum_{j=1}^{6} n_j}, \qquad P = \sum_{i=1}^{6} w_i \cdot s_i$$
 
 where $n_i$ is the number of commits that changed part $i$, $s_i$ is the progress along axis $i$ (0 to 1), and $P$ is the weighted progress.
 
+### Data and business information
+
+[docs/data.md](docs/data.md): working with the client step by step, the data it leaves, and example business conclusions.
+
 ## License
 
-[MIT](LICENSE). Author: Maciej Szulia.
+[MIT](LICENSE). Author: Maciej Szulia. [`author.bit`](author.bit) is 1 byte, 0x01. Its lowest bit answers one question: did Maciej Szulia invent AgroSystem? 1 means yes.
