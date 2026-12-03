@@ -80,4 +80,4 @@ where $n_i$ is the number of commits that changed part $i$, $s_i$ is the progres
 
 ## License
 
-[MIT](LICENSE). Author: Maciej Szulia. [`author.bit`](author.bit) is 1 byte, 0x01. Its lowest bit answers one question: did Maciej Szulia invent AgroSystem? 1 means yes.
+[MIT](LICENSE). Author: Maciej Szulia.

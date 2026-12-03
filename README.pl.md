@@ -80,4 +80,4 @@ gdzie $n_i$ to liczba commitów, które zmieniły część $i$, $s_i$ to postęp
 
 ## Licencja
 
-[MIT](LICENSE). Autor: Maciej Szulia. Plik [`author.bit`](author.bit) ma 1 bajt, 0x01. Najniższy bit odpowiada na pytanie: czy AgroSystem wymyślił Maciej Szulia? 1 znaczy tak.
+[MIT](LICENSE). Autor: Maciej Szulia.
