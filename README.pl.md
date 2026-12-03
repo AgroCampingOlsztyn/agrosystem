@@ -54,6 +54,12 @@ Dokumentacja architektury zawiera widoki C4 i UML, rozdziały arc42 i rekordy de
 
 Pełna mapa komponentów: [docs/system-map.pl.md](docs/system-map.pl.md).
 
+### Rozwój systemu
+
+![Animacja: bryła o 6 równych osiach rośnie od 0 do 100 % między lipcem a wrześniem 2026. Osie: strona WWW 545 commitów, dokumentacja 536, backend recepcji 356, skrypty i usługi 267, panel recepcji 265, Booking API 178.](docs/growth.pl.gif)
+
+Każda część systemu to 1 wymiar. Osie mają równą długość i równe kąty między sobą. Dane: 1811 commitów z historii git, od 2026-07-06 do 2026-09-27. 1 commit może zmieniać kilka części.
+
 ## Licencja
 
 [MIT](LICENSE). Autor: Maciej Szulia.

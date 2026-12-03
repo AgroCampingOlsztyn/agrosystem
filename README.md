@@ -54,6 +54,12 @@ Architecture is documented with C4 and UML views, arc42 chapters and architectur
 
 Full component map: [docs/system-map.md](docs/system-map.md).
 
+### How the system grew
+
+![Animation: a solid with 6 equal axes grows from 0 to 100% between July and September 2026. Axes: website 545 commits, documentation 536, reception backend 356, scripts and services 267, reception panel 265, Booking API 178.](docs/growth.gif)
+
+Each part of the system is one dimension. The axes have equal length and equal angles between them. Data: 1811 commits from the git history, 2026-07-06 to 2026-09-27. One commit can change several parts.
+
 ## License
 
 [MIT](LICENSE). Author: Maciej Szulia.
