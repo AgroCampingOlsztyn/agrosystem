@@ -56,9 +56,15 @@ Full component map: [docs/system-map.md](docs/system-map.md).
 
 ### How the system grew
 
-![Animation: a solid with 6 equal axes grows from 0 to 100% between July and September 2026. Axes: website 545 commits, documentation 536, reception backend 356, scripts and services 267, reception panel 265, Booking API 178.](docs/growth.gif)
+![Animation: a solid with 6 equal axes grows from 0 to 100% between July and September 2026. Axes: website 545 commits (weight 25.4%), documentation 536 (25.0%), reception backend 356 (16.6%), scripts and services 267 (12.4%), reception panel 265 (12.3%), Booking API 178 (8.3%).](docs/growth.gif)
 
 Each part of the system is one dimension. The axes have equal length and equal angles between them. Data: 1811 commits from the git history, 2026-07-06 to 2026-09-27. One commit can change several parts.
+
+The weight of a part is its share of all changes. Line width shows the weight:
+
+$$w_i = \frac{n_i}{\sum_{j=1}^{6} n_j}, \qquad P = \sum_{i=1}^{6} w_i\, s_i$$
+
+where $n_i$ is the number of commits that changed part $i$, $s_i$ is the progress along axis $i$ (0 to 1), and $P$ is the weighted progress.
 
 ## License
 

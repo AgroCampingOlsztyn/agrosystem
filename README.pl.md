@@ -56,9 +56,15 @@ Pełna mapa komponentów: [docs/system-map.pl.md](docs/system-map.pl.md).
 
 ### Rozwój systemu
 
-![Animacja: bryła o 6 równych osiach rośnie od 0 do 100 % między lipcem a wrześniem 2026. Osie: strona WWW 545 commitów, dokumentacja 536, backend recepcji 356, skrypty i usługi 267, panel recepcji 265, Booking API 178.](docs/growth.pl.gif)
+![Animacja: bryła o 6 równych osiach rośnie od 0 do 100 % między lipcem a wrześniem 2026. Osie: strona WWW 545 commitów (waga 25,4 %), dokumentacja 536 (25,0 %), backend recepcji 356 (16,6 %), skrypty i usługi 267 (12,4 %), panel recepcji 265 (12,3 %), Booking API 178 (8,3 %).](docs/growth.pl.gif)
 
 Każda część systemu to 1 wymiar. Osie mają równą długość i równe kąty między sobą. Dane: 1811 commitów z historii git, od 2026-07-06 do 2026-09-27. 1 commit może zmieniać kilka części.
+
+Waga części to jej udział w sumie zmian. Grubość osi pokazuje wagę:
+
+$$w_i = \frac{n_i}{\sum_{j=1}^{6} n_j}, \qquad P = \sum_{i=1}^{6} w_i\, s_i$$
+
+gdzie $n_i$ to liczba commitów, które zmieniły część $i$, $s_i$ to postęp osi $i$ (od 0 do 1), a $P$ to postęp ważony.
 
 ## Licencja
 
