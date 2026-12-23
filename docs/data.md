@@ -44,4 +44,4 @@ What it says:
 - Weights can split a cost. Example: from a budget of PLN 10,000, the Booking API takes PLN 830 and the website PLN 2,570.
 - Every fourth change is documentation, so a new person can learn the system from it.
 
-History of this repository, with a link to each commit: [commits/main](https://github.com/maciejszulia/agrosystem/commits/main).
+History of this repository, with a link to each commit: [commits/main](https://github.com/AgroCampingOlsztyn/agrosystem/commits/main).

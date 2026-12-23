@@ -44,4 +44,4 @@ Co z tego wynika:
 - Waga pozwala podzielić koszt. Przykład: z budżetu 10 000 zł na Booking API przypada 830 zł, a na stronę WWW 2 570 zł.
 - Co czwarta zmiana dotyczy dokumentacji, więc nowa osoba ma z czego poznać system.
 
-Historia zmian tego repozytorium, z linkiem do każdego commita: [commits/main](https://github.com/maciejszulia/agrosystem/commits/main).
+Historia zmian tego repozytorium, z linkiem do każdego commita: [commits/main](https://github.com/AgroCampingOlsztyn/agrosystem/commits/main).
