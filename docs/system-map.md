@@ -2,102 +2,26 @@
 
 An arrow shows the direction of a call or a write.
 
-```mermaid
-%%{init: {"flowchart": {"curve": "step"}}}%%
-flowchart TB
-    subgraph EXT["External services"]
-        GMAIL["Gmail: IMAP and SMTP"]
-        CAMP["Campcation"]
-        WA["WhatsApp Business"]
-        NTFY["ntfy"]
-        NBP["NBP: EUR rate"]
-        GRSRC["Grant announcement sources"]
-        LLMR["Hosted LLM provider: optional"]
-    end
+The map has 37 components in five diagrams. A component that works in more than one area appears in more than one diagram.
 
-    subgraph HOST["Web hosting"]
-        WWW["agrocamping.eu website: Next.js, static export"]
-        BAPI["Booking API: Node.js, Passenger"]
-        MYSQL[("MySQL: website database")]
-    end
+## Guests, bookings and the reception panel
 
-    subgraph RECEPTION["Reception host"]
-        UI["Reception panel: Astro"]
-        GW["Panel gateway: Node.js"]
-        API["Reception backend: Express, Prisma"]
-        DB[("SQLite: reception database")]
-        STATE["State: import markers, sessions"]
-        MAIL["Mail sync"]
-        ARR["Arrival notifications"]
-        WEEK["Weekly digest"]
-        MAINT["Maintenance and backups"]
-        CERT["Panel certificate"]
-        WATCH["Alerts"]
-        GATUS["Gatus: monitoring, Docker"]
-        POG["Weather and traffic"]
-        WASYNC["WhatsApp sync: Python, CDP"]
-        AGRO["agro CLI and panel supervisor"]
-        RUNSV["runit: backend, gateway, probe"]
-        BKP[("Database backups: local and offsite")]
-        GF["Grant finder: Python"]
-        GDB[("SQLite FTS5: grants database")]
-        LLM["llama-server: Qwen 3.5 4B"]
-        RUNNER["GitLab Runner"]
-    end
+![A guest reaches the campsite through the website, Campcation, e-mail or WhatsApp. The website calls the Booking API with its MySQL database. Staff use the panel; its gateway calls the reception backend, which writes to SQLite and calls the Booking API, Gmail and the NBP rate service.](diagrams/map-bookings.svg)
 
-    subgraph DEV["Repositories and knowledge"]
-        GH["GitHub: main repository"]
-        GL["GitLab: mirror, CI, wiki"]
-        GITEA["Gitea: local mirror"]
-        SB["Knowledge base: SilverBullet"]
-        OPS["Operations repository"]
-        ASSETS["Asset library"]
-    end
+## Mail, messages and daily jobs
 
-    GUEST["Guest"] --> WWW
-    GUEST --> CAMP
-    GUEST --> GMAIL
-    GUEST --> WA
-    OPER["Reception and owner"] --> UI
-    WWW --> BAPI
-    BAPI --> MYSQL
-    UI --> GW
-    GW --> API
-    GW --> STATE
-    API --> DB
-    API --> BAPI
-    CAMP --> GMAIL
-    MAIL --> GMAIL
-    MAIL --> DB
-    WASYNC --> WA
-    WASYNC --> DB
-    API --> GMAIL
-    ARR --> DB
-    ARR --> NTFY
-    WEEK --> DB
-    WEEK --> NTFY
-    WATCH --> NTFY
-    WATCH --> GW
-    GATUS --> GW
-    POG --> DB
-    MAINT --> BKP
-    CERT --> GW
-    AGRO --> RUNSV
-    RUNSV --> API
-    RUNSV --> GW
-    API --> NBP
-    GF --> GRSRC
-    GF --> LLM
-    GF --> LLMR
-    GF --> GDB
-    API --> GDB
-    GL --> RUNNER
-    RUNNER --> API
-    GL --> WWW
-    GL --> BAPI
-    GH --> GL
-    GL --> GITEA
-    GL --> SB
-    OPS --> GL
-    ASSETS --> WWW
-```
+![Mail sync, WhatsApp sync, arrival notifications, the weekly digest and the weather job use the reception database. The two sync jobs connect to Gmail and WhatsApp Business; arrival notifications and the weekly digest go out through ntfy.](diagrams/map-messages.svg)
+
+## Operation and monitoring
+
+![Arrows lead from the agro CLI to runit, from runit to the backend and the gateway, from Gatus, the certificate job and the alerts to the gateway, from the alerts to ntfy, and from maintenance to the database backups.](diagrams/map-operations.svg)
+
+## Grant finder
+
+![The grant finder reads announcement sources, asks the local llama-server or an optional hosted provider and writes to an SQLite FTS5 database. The reception backend reads the same database.](diagrams/map-grants.svg)
+
+## Repositories, CI and deployment
+
+![Arrows lead from GitHub and the operations repository to GitLab, from GitLab to the Gitea mirror, the knowledge base, the website, the Booking API and the GitLab Runner, from the runner to the reception backend, and from the asset library to the website.](diagrams/map-repositories.svg)
+
+Diagram sources: [diagrams](diagrams), written in [D2](https://d2lang.com).

@@ -18,26 +18,11 @@ System informacyjny kempingu obsługuje rezerwacje, recepcję, meldunek gości, 
 
 ## Architektura
 
-```mermaid
-%%{init: {"flowchart": {"curve": "step"}}}%%
-flowchart TB
-    guest["Gość"] --> site["Strona WWW: Next.js"]
-    site --> bapi["Booking API: Node.js"]
-    bapi --> wdb[("MySQL")]
-    staff["Recepcja"] --> panel["Panel recepcji: Astro"]
-    panel --> gw["Gateway: sesje i dostęp"]
-    gw --> api["Backend: Express, Prisma"]
-    api --> db[("SQLite")]
-    api --> bapi
-    mail["Skrzynka: IMAP i SMTP"] --> sync["Synchronizacja poczty"]
-    sync --> db
-    api --> mail
-    jobs["Zadania okresowe: powiadomienia, raporty, kopie"] --> db
-    jobs --> push["Powiadomienia push: ntfy"]
-    grants["Wyszukiwarka dotacji: Python"] --> llm["Lokalny LLM: Qwen, llama-server"]
-    grants --> gdb[("SQLite FTS5")]
-    api --> gdb
-```
+Strzałka pokazuje kierunek wywołania albo kierunek zapisu.
+
+![Architektura systemu. Gość używa strony WWW, a strona wywołuje Booking API z bazą MySQL. Recepcja używa panelu; gateway panelu wywołuje backend. Backend zapisuje dane w SQLite, wywołuje Booking API, wysyła pocztę i czyta indeks dotacji. Obok backendu działają: synchronizacja poczty, zadania okresowe i wyszukiwarka dotacji.](docs/diagrams/architecture.pl.svg)
+
+Źródło diagramu: [architecture.pl.d2](docs/diagrams/architecture.pl.d2).
 
 ## Technologie
 
@@ -52,7 +37,7 @@ flowchart TB
 
 ## Dokumentacja
 
-Dokumentacja architektury zawiera widoki C4 i UML, rozdziały arc42 i rekordy decyzji architektonicznych (ADR). Autor zapisuje diagramy w Mermaid.
+Dokumentacja architektury zawiera widoki C4 i UML, rozdziały arc42 i rekordy decyzji architektonicznych (ADR). Autor zapisuje diagramy tego repozytorium w [D2](https://d2lang.com).
 
 Pełna mapa komponentów: [docs/system-map.pl.md](docs/system-map.pl.md).
 

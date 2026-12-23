@@ -1,0 +1,37 @@
+# Repositories, CI and deployment
+# Render: d2 --layout elk --pad 20 map-repositories.pl.d2 map-repositories.pl.svg
+direction: down
+vars: { d2-config: { layout-engine: elk } }
+classes: {
+  box: { style: { fill: "#ffffff"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; border-radius: 0; font-size: 18 } }
+  person: { style: { fill: "#dcebff"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; border-radius: 0; font-size: 18 } }
+  db: { shape: cylinder; style: { fill: "#e3e9f4"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; font-size: 18 } }
+  line: { style: { border-radius: 0 } }
+  group: { style: { fill: "#f4f6fa"; stroke: "#14284b"; border-radius: 0; font-size: 20; bold: true; font-color: "#14284b" } }
+}
+
+HOST: "  Hosting WWW  " { class: group; label.near: bottom-left
+  WWW: "Strona agrocamping.eu\nNext.js, eksport statyczny" { class: box }
+  BAPI: "Booking API\nNode.js, Passenger" { class: box }
+}
+RECEPTION: "  Host recepcji  " { class: group; label.near: bottom-left
+  RUNNER: "GitLab Runner" { class: box }
+  API: "Backend recepcji\nExpress, Prisma" { class: box }
+}
+DEV: "  Repozytoria i wiedza  " { class: group; label.near: top-left
+  GL: "GitLab\nlustro, CI, wiki" { class: box }
+  GH: "GitHub\nrepo główne" { class: box }
+  GITEA: "Gitea\nlustro lokalne" { class: box }
+  SB: "Baza wiedzy\nSilverBullet" { class: box }
+  OPS: "Repo operacyjne" { class: box }
+  ASSETS: "Biblioteka materiałów" { class: box }
+}
+DEV.GL -> RECEPTION.RUNNER: { class: line }
+RECEPTION.RUNNER -> RECEPTION.API: { class: line }
+DEV.GL -> HOST.WWW: { class: line }
+DEV.GL -> HOST.BAPI: { class: line }
+DEV.GH -> DEV.GL: { class: line }
+DEV.GL -> DEV.GITEA: { class: line }
+DEV.GL -> DEV.SB: { class: line }
+DEV.OPS -> DEV.GL: { class: line }
+DEV.ASSETS -> HOST.WWW: { class: line }

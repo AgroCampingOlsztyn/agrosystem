@@ -1,0 +1,47 @@
+# Guests, bookings and the reception panel
+# Render: d2 --layout elk --pad 20 map-bookings.d2 map-bookings.svg
+direction: down
+vars: { d2-config: { layout-engine: elk } }
+classes: {
+  box: { style: { fill: "#ffffff"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; border-radius: 0; font-size: 18 } }
+  person: { style: { fill: "#dcebff"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; border-radius: 0; font-size: 18 } }
+  db: { shape: cylinder; style: { fill: "#e3e9f4"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; font-size: 18 } }
+  line: { style: { border-radius: 0 } }
+  group: { style: { fill: "#f4f6fa"; stroke: "#14284b"; border-radius: 0; font-size: 20; bold: true; font-color: "#14284b" } }
+}
+
+EXT: "  External services  " { class: group; label.near: bottom-left
+  CAMP: "Campcation" { class: box }
+  GMAIL: "Gmail\nIMAP and SMTP" { class: box }
+  WA: "WhatsApp Business" { class: box }
+  NBP: "NBP\nEUR rate" { class: box }
+}
+HOST: "  Web hosting  " { class: group; label.near: bottom-left
+  WWW: "agrocamping.eu website\nNext.js, static export" { class: box }
+  BAPI: "Booking API\nNode.js, Passenger" { class: box }
+  MYSQL: "MySQL\nwebsite database" { class: db }
+}
+RECEPTION: "  Reception host  " { class: group; label.near: top-left
+  UI: "Reception panel\nAstro" { class: box }
+  GW: "Panel gateway\nNode.js" { class: box }
+  API: "Reception backend\nExpress, Prisma" { class: box }
+  STATE: "State\nimport markers, sessions" { class: box }
+  DB: "SQLite\nreception database" { class: db }
+}
+GUEST: "Guest" { class: person }
+OPER: "Reception and owner" { class: person }
+GUEST -> HOST.WWW: { class: line }
+GUEST -> EXT.CAMP: { class: line }
+GUEST -> EXT.GMAIL: { class: line }
+GUEST -> EXT.WA: { class: line }
+OPER -> RECEPTION.UI: { class: line }
+HOST.WWW -> HOST.BAPI: { class: line }
+HOST.BAPI -> HOST.MYSQL: { class: line }
+RECEPTION.UI -> RECEPTION.GW: { class: line }
+RECEPTION.GW -> RECEPTION.API: { class: line }
+RECEPTION.GW -> RECEPTION.STATE: { class: line }
+RECEPTION.API -> RECEPTION.DB: { class: line }
+RECEPTION.API -> HOST.BAPI: { class: line }
+EXT.CAMP -> EXT.GMAIL: { class: line }
+RECEPTION.API -> EXT.GMAIL: { class: line }
+RECEPTION.API -> EXT.NBP: { class: line }

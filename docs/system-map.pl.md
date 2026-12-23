@@ -2,102 +2,26 @@
 
 Strzałka pokazuje kierunek wywołania albo kierunek zapisu.
 
-```mermaid
-%%{init: {"flowchart": {"curve": "step"}}}%%
-flowchart TB
-    subgraph EXT["Usługi zewnętrzne"]
-        GMAIL["Gmail: IMAP i SMTP"]
-        CAMP["Campcation"]
-        WA["WhatsApp Business"]
-        NTFY["ntfy"]
-        NBP["NBP: kurs EUR"]
-        GRSRC["Źródła ogłoszeń o dotacjach"]
-        LLMR["Dostawca LLM w stylu OpenRouter: opcjonalny"]
-    end
+Mapa ma 37 komponentów na 5 diagramach. Komponent, który działa w więcej niż 1 obszarze, jest na więcej niż 1 diagramie.
 
-    subgraph HOST["Hosting WWW"]
-        WWW["Strona agrocamping.eu: Next.js, eksport statyczny"]
-        BAPI["Booking API: Node.js, Passenger"]
-        MYSQL[("MySQL: baza WWW")]
-    end
+## Goście, rezerwacje i panel recepcji
 
-    subgraph RECEPTION["Host recepcji"]
-        UI["Panel recepcji: Astro"]
-        GW["Gateway panelu: Node.js"]
-        API["Backend recepcji: Express, Prisma"]
-        DB[("SQLite: baza recepcji")]
-        STATE["Stan: markery importu, sesje"]
-        MAIL["Synchronizacja poczty"]
-        ARR["Powiadomienia o przyjazdach"]
-        WEEK["Raport tygodniowy"]
-        MAINT["Utrzymanie i kopie"]
-        CERT["Certyfikat panelu"]
-        WATCH["Alarmy"]
-        GATUS["Gatus: monitoring, Docker"]
-        POG["Pogoda a ruch"]
-        WASYNC["WhatsApp sync: Python, CDP"]
-        AGRO["agro CLI i nadzór panelu"]
-        RUNSV["runit: backend, gateway, sonda"]
-        BKP[("Kopie bazy: lokalne i offsite")]
-        GF["Wyszukiwarka dotacji: Python"]
-        GDB[("SQLite FTS5: baza dotacji")]
-        LLM["llama-server: Qwen 3.5 4B"]
-        RUNNER["GitLab Runner"]
-    end
+![Gość kontaktuje się z kempingiem przez stronę WWW, Campcation, e-mail lub WhatsApp. Strona wywołuje Booking API z bazą MySQL. Recepcja używa panelu; gateway panelu wywołuje backend. Backend zapisuje dane w SQLite i wywołuje Booking API, Gmail oraz kurs NBP.](diagrams/map-bookings.pl.svg)
 
-    subgraph DEV["Repozytoria i wiedza"]
-        GH["GitHub: repo główne"]
-        GL["GitLab: lustro, CI, wiki"]
-        GITEA["Gitea: lustro lokalne"]
-        SB["Baza wiedzy: SilverBullet"]
-        OPS["Repo operacyjne"]
-        ASSETS["Biblioteka materiałów"]
-    end
+## Poczta, wiadomości i zadania dzienne
 
-    GUEST["Gość"] --> WWW
-    GUEST --> CAMP
-    GUEST --> GMAIL
-    GUEST --> WA
-    OPER["Recepcja i owner"] --> UI
-    WWW --> BAPI
-    BAPI --> MYSQL
-    UI --> GW
-    GW --> API
-    GW --> STATE
-    API --> DB
-    API --> BAPI
-    CAMP --> GMAIL
-    MAIL --> GMAIL
-    MAIL --> DB
-    WASYNC --> WA
-    WASYNC --> DB
-    API --> GMAIL
-    ARR --> DB
-    ARR --> NTFY
-    WEEK --> DB
-    WEEK --> NTFY
-    WATCH --> NTFY
-    WATCH --> GW
-    GATUS --> GW
-    POG --> DB
-    MAINT --> BKP
-    CERT --> GW
-    AGRO --> RUNSV
-    RUNSV --> API
-    RUNSV --> GW
-    API --> NBP
-    GF --> GRSRC
-    GF --> LLM
-    GF --> LLMR
-    GF --> GDB
-    API --> GDB
-    GL --> RUNNER
-    RUNNER --> API
-    GL --> WWW
-    GL --> BAPI
-    GH --> GL
-    GL --> GITEA
-    GL --> SB
-    OPS --> GL
-    ASSETS --> WWW
-```
+![Synchronizacja poczty, synchronizacja WhatsApp, powiadomienia o przyjazdach, raport tygodniowy i zadanie pogody używają bazy recepcji. Synchronizacje łączą się z Gmail i WhatsApp Business. Powiadomienia i raport wychodzą przez ntfy.](diagrams/map-messages.pl.svg)
+
+## Utrzymanie i monitoring
+
+![Strzałki prowadzą z agro CLI do runit, z runit do backendu i do gatewaya, z Gatus, z certyfikatu panelu i z alarmów do gatewaya, z alarmów do ntfy oraz z utrzymania do kopii bazy.](diagrams/map-operations.pl.svg)
+
+## Wyszukiwarka dotacji
+
+![Wyszukiwarka czyta źródła ogłoszeń, pyta lokalny llama-server albo opcjonalnego dostawcę LLM i zapisuje wynik w bazie SQLite FTS5. Backend recepcji czyta tę samą bazę.](diagrams/map-grants.pl.svg)
+
+## Repozytoria, CI i wdrożenie
+
+![Strzałki prowadzą z GitHuba i z repo operacyjnego do GitLaba, z GitLaba do lustra Gitea, bazy wiedzy, strony WWW, Booking API i GitLab Runnera, z runnera do backendu recepcji oraz z biblioteki materiałów do strony WWW.](diagrams/map-repositories.pl.svg)
+
+Źródła diagramów: katalog [diagrams](diagrams), format [D2](https://d2lang.com).

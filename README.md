@@ -18,26 +18,11 @@ Information system for a campsite: bookings, reception, guest check-in, cash led
 
 ## Architecture
 
-```mermaid
-%%{init: {"flowchart": {"curve": "step"}}}%%
-flowchart TB
-    guest["Guest"] --> site["Public website: Next.js"]
-    site --> bapi["Booking API: Node.js"]
-    bapi --> wdb[("MySQL")]
-    staff["Reception staff"] --> panel["Reception panel: Astro"]
-    panel --> gw["Gateway: sessions and access"]
-    gw --> api["Backend: Express, Prisma"]
-    api --> db[("SQLite")]
-    api --> bapi
-    mail["Mailbox: IMAP and SMTP"] --> sync["Mail sync job"]
-    sync --> db
-    api --> mail
-    jobs["Scheduled jobs: notifications, reports, backups"] --> db
-    jobs --> push["Push notifications: ntfy"]
-    grants["Grant finder: Python"] --> llm["Local LLM: Qwen via llama-server"]
-    grants --> gdb[("SQLite FTS5")]
-    api --> gdb
-```
+An arrow shows the direction of a call or a write.
+
+![System architecture. Guests use the public website, which calls the Booking API and its MySQL database. Reception staff use the panel; its gateway calls the backend, which writes to SQLite, calls the Booking API, sends mail and reads the grants index. Mail sync, scheduled jobs and the grant finder run beside the backend.](docs/diagrams/architecture.svg)
+
+Diagram source: [architecture.d2](docs/diagrams/architecture.d2).
 
 ## Technologies
 
@@ -52,7 +37,7 @@ flowchart TB
 
 ## Documentation
 
-Architecture is documented with C4 and UML views, arc42 chapters and architecture decision records (ADR). Diagrams are written in Mermaid.
+Architecture is documented with C4 and UML views, arc42 chapters and architecture decision records (ADR). The diagrams in this repository are written in [D2](https://d2lang.com).
 
 Full component map: [docs/system-map.md](docs/system-map.md).
 

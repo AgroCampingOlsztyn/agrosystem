@@ -1,0 +1,34 @@
+# Operation and monitoring of the reception host
+# Render: d2 --layout elk --pad 20 map-operations.d2 map-operations.svg
+direction: down
+vars: { d2-config: { layout-engine: elk } }
+classes: {
+  box: { style: { fill: "#ffffff"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; border-radius: 0; font-size: 18 } }
+  person: { style: { fill: "#dcebff"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; border-radius: 0; font-size: 18 } }
+  db: { shape: cylinder; style: { fill: "#e3e9f4"; stroke: "#14284b"; stroke-width: 2; font-color: "#14284b"; font-size: 18 } }
+  line: { style: { border-radius: 0 } }
+  group: { style: { fill: "#f4f6fa"; stroke: "#14284b"; border-radius: 0; font-size: 20; bold: true; font-color: "#14284b" } }
+}
+
+EXT: "  External services  " { class: group; label.near: bottom-left
+  NTFY: "ntfy" { class: box }
+}
+RECEPTION: "  Reception host  " { class: group; label.near: top-left
+  WATCH: "Alerts" { class: box }
+  GW: "Panel gateway\nNode.js" { class: box }
+  GATUS: "Gatus\nmonitoring, Docker" { class: box }
+  MAINT: "Maintenance and backups" { class: box }
+  BKP: "Database backups\nlocal and offsite" { class: db }
+  CERT: "Panel certificate" { class: box }
+  AGRO: "agro CLI and panel supervisor" { class: box }
+  RUNSV: "runit\nbackend, gateway, probe" { class: box }
+  API: "Reception backend\nExpress, Prisma" { class: box }
+}
+RECEPTION.WATCH -> EXT.NTFY: { class: line }
+RECEPTION.WATCH -> RECEPTION.GW: { class: line }
+RECEPTION.GATUS -> RECEPTION.GW: { class: line }
+RECEPTION.MAINT -> RECEPTION.BKP: { class: line }
+RECEPTION.CERT -> RECEPTION.GW: { class: line }
+RECEPTION.AGRO -> RECEPTION.RUNSV: { class: line }
+RECEPTION.RUNSV -> RECEPTION.API: { class: line }
+RECEPTION.RUNSV -> RECEPTION.GW: { class: line }
