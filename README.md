@@ -12,7 +12,7 @@ Information system for a campsite: bookings, reception, guest check-in, cash led
 - **Reception panel.** Arrivals, stays in progress, a stay calendar, booking edits and place assignment. Accounts have the roles `owner`, `finance` and `staff`; the backend checks every request.
 - **Check-in.** A guest registration card that staff fill in and print; the card form also works offline.
 - **Cash ledger.** Payments and settlements per stay, with a weekly summary report.
-- **Guest mail.** A sync job imports enquiries from the mailbox and bookings from a camping portal into the panel. The panel drafts replies in Polish, English and German; a person reviews every draft before it is sent.
+- **Guest mail.** A sync job imports enquiries from the mailbox and bookings from a camping portal into the panel. The panel drafts replies in Polish, English and German.
 - **Notifications.** Morning push notifications report arrival counts without guest data.
 - **Grant finder.** A daily job reads announcement lists of public funding programmes, asks a local Qwen model to rate each new call against the campsite profile and stores the results in a full-text index that the panel can search.
 
